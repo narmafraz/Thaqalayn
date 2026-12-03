@@ -1,3 +1,14 @@
+// Apply Netlify's platform rate limit to the content routes monitored below.
+// The window size is in seconds; requests over 100 per IP in one hour are
+// rejected at the edge with HTTP 429 before reaching the site.
+export const config = {
+  rateLimit: {
+    windowLimit: 100,
+    windowSize: 60 * 60,
+    aggregateBy: ["ip"],
+  },
+};
+
 // Edge function for the June 2026 bandwidth incident.
 //
 // Two jobs:
@@ -7,7 +18,7 @@
 //      for ongoing diagnostics.
 //
 // Path config lives in netlify.toml [[edge_functions]] blocks
-// (/books/* and /people/*). Block list is here. To extend the block,
+// (/books/*, /people/*, and /words/*). Block list is here. To extend the block,
 // add another regex to BLOCK_PATTERNS and redeploy.
 //
 // To stop diagnostics entirely once the incident is resolved: remove
